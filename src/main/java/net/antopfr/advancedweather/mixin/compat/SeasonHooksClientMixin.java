@@ -16,7 +16,7 @@ import sereneseasons.season.SeasonHooks;
 @Mixin(value = SeasonHooks.class, remap = false)
 public class SeasonHooksClientMixin {
 
-    @Inject(method = "getPrecipitationAtSeasonal", at = @At("RETURN"), cancellable = true, remap = false)
+    @Inject(method = "getPrecipitationAtSeasonal", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private static void aw_overridePrecipitationSeasonal(Level level, Holder<Biome> biome, BlockPos pos,
                                                          CallbackInfoReturnable<Biome.Precipitation> cir) {
         if (!level.isClientSide) return;
@@ -24,7 +24,7 @@ public class SeasonHooksClientMixin {
         cir.setReturnValue(ClientWeatherState.precipitating().precipitation());
     }
 
-    @Inject(method = "hasPrecipitationSeasonal", at = @At("RETURN"), cancellable = true, remap = false)
+    @Inject(method = "hasPrecipitationSeasonal", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private static void aw_overrideHasPrecipitation(Level level, Holder<Biome> biome,
                                                     CallbackInfoReturnable<Boolean> cir) {
         if (!level.isClientSide) return;
